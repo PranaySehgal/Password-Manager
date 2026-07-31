@@ -14,10 +14,10 @@ def login(password,hash):
     global attempts
     ph = PasswordHasher()
     try:
-        ph.verify(hash,password)
+        ph.verify(hash,password.encode())
         attempts=0
         return True
-    except:
+    except Exception as e:
         attempts+=1
         if attempts==3:
             print("Sorry, Due to repetitive password attempts, you have been locked out of the profile for 30 seconds: \n Attempts Remaining: 3")

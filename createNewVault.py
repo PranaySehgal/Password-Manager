@@ -20,7 +20,6 @@ def createNewVault(email:str,uuid:str|None,password:str|None):
     try:
         cur = connection.execute(text("select count(table_name) from information_schema.tables where table_name = '{0}'".format(email)))
         if not cur.fetchall()[0][0]:
-            pass
             raise Exception("NEW USER CREATION")
         else:
             cur = connection.execute(text('select vault_uuid, password, salt from "{0}"'.format(email)))

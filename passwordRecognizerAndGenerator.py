@@ -22,7 +22,7 @@ def PasswordGenerator():
         length-=1
     print("Password Has Been Copied to your clipboard. After 60 seconds it will be wiped. Kindly save it somewhere safe or best learn it")
     pyperclip.copy(s)
-    sleep(60)
+    sleep(10)
     if pyperclip.paste()==s:
         pyperclip.copy(" ")
     return s
@@ -34,10 +34,10 @@ def passwordRecognizerAndGenerator():
     Also if the user wants  he can get an auto-generated password that fulfills all the conditions
     
     """
-    password = input("Enter A Password Or Leave It Empty To Auto-Generate One")
     print("PASSWORD INSTRUCTIONS: Length: 16-20, Upper Case,Lower Case, Symbols({}[]-+=;:.,/|*&^%$#@!() and Numbers")
+    password = input("Enter A Password Or Leave It Empty To Auto-Generate One")
     if not password:
-        PasswordGenerator()
+        return PasswordGenerator()
     else:
         if len(password)<16:
             print("Too Small Password!")

@@ -25,6 +25,7 @@ def export(UUID,cipher:Fernet):
     date_created=[]
     salt = urandom(16)
     new_password = PasswordGenerator()
+    
     key = PBKDF2HMAC(SHA256(),32,salt,1000000)
     key = key.derive(bytes(new_password.encode()))
     key = base64.urlsafe_b64encode(key)
@@ -33,7 +34,7 @@ def export(UUID,cipher:Fernet):
         username.append(row[1])
         domain.append(row[-1])
         notes.append(row[-3])
-        date_created.append(row[-2])
+        date_created.append(str(row[-2]))
         password = cipher.decrypt(bytes(row[2])).decode()
         encrypted_password = cipher2.encrypt(password.encode())
         passwords.append(encrypted_password.decode())
@@ -58,7 +59,7 @@ def importPasswords():
     if len(x):
         x=x[0]
     else:
-        print("Paste you exported file in Exports Folder To Import It")
+        print("Paste your exported file in Exports Folder To Import It")
         return 
     d=open('Exports/{0}'.format(x))
     data = json.load(d)
@@ -86,16 +87,16 @@ def importPasswords():
         email = reg.QueryValueEx(software,"Email")[0]
         UUID = reg.QueryValueEx(software,"__VAULT_UUID__")[0]
         reg.CloseKey(software)
-        query = text('select password,salt from '+email+';')
+        query = text(f'select password,salt from "{email}";')
         response = connection.execute(query).fetchone()
-        res = login(password,response[0])
+        login(password,response[0])
         kdf = PBKDF2HMAC(SHA256(),32,bytes(response[1]),1000000)
         key = kdf.derive(bytes(password.encode()))
         key = base64.urlsafe_b64encode(key)
         cipher2 = Fernet(key)
         decision = input("Enter Merge to Add Those Accounts which are missing.\nEnter Override to alter the overlapping password accounts and add the missing ones")
         if  decision.lower() not in ['merge','override']:
-            print("Invalid Input, retruning to main menu")
+            print("Invalid Input, retuning to main menu")
             return
         query = text('select * from vault where vault_uuid=:uuid and domain_name=:domain and username=:username')
         for i in range(len(data['passwords'])):
@@ -115,9 +116,10 @@ def importPasswords():
                     'date':data['date_created'][i],
                 })
             elif decision.lower()=='override' and len(cur):
-                query = text('update vault set password = :password where vault_uuid=:uuid and domain_name=:domain and username=:username;')
+                query = text('update vault set password = :password, notes=:notes where vault_uuid=:uuid and domain_name=:domain and username=:username;')
                 connection.execute(query,{
                     "uuid":UUID,
+                    "notes":data['notes'][i],
                     'domain':data['domain'][i],
                     'username':data['usernames'][i],
                     'date':data['date_created'][i],
@@ -127,4 +129,3 @@ def importPasswords():
         connection.close()
     else:
         print("Sorry The Version Of This Export Isn't Supported")
-importPasswords()

@@ -8,7 +8,7 @@ import hashlib
 from createNewVault import *
 from login import *
 from accessVault import *
-from menu import *
+from menu import menu
 import re
 import base64
 from cryptography.fernet import Fernet
@@ -20,13 +20,13 @@ VAULT_UUID = None
 """
 The Main Starting Point of The application, it initiates the database connection, validates if the user has already uses this app on this device
 It gathers authentication info from the user.
-If he is authenticated he autorizes the user and sends him to the Menu File
+If he is authenticated he authorizes the user and sends him to the Menu File
 Windows Registry saves the Vault Unique Identifier and Email ID so the user does not have to enter the credentials over and over again to login
 
 """
 
 def init():
-    print("WELCOME TO PASSWORD VAULT AKA PASSWORD MANAGAER Version 1.0")
+    print("WELCOME TO PASSWORD VAULT AKA PASSWORD MANAGER Version 1.0")
     path = reg.HKEY_CURRENT_USER
     try:
         software = reg.OpenKeyEx(path,'SOFTWARE\\Password Manager')
@@ -35,9 +35,7 @@ def init():
         password = input("Enter A Password!: ")
         response=createNewVault(email,None,None)
         res = login(password,response[1])
-        
     except Exception as e:
-        print(e)
         software = reg.OpenKeyEx(path,'SOFTWARE\\')
         email = input("Enter Your Email ID: ")
         condition = '[a-z 0-9]+[\\ ._ ]?[a-z 0-9]+[@]\\w+[.]\\w{2,3}$'
@@ -68,4 +66,3 @@ def init():
     del val
     menu(VAULT_UUID,cipher,email)
 init()
-0

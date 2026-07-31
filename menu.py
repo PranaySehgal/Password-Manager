@@ -5,10 +5,9 @@ from updateVault import *
 from deleteVault import deleteVault
 from vaultReport import vaultReport
 from updateMasterPassword import *
-from os import system
-from time import sleep
 from deleteUser import *
 from export import *
+from logout import logout
 from passwordRecognizerAndGenerator import *
 """
 This is the function that runs all the other functions as per user requests
@@ -67,10 +66,11 @@ def menu(UUID,cipher,email):
                 print("Try Using The Following Commands: ")
                 print("""Create Password\nFetch Accounts\nChange Password\nDelete Password\nChange Master Password \nVault  Report\nDelete User\nexport passwords\nimport passwords""")
             elif 'logout' in x or 'signout' in x or 'exit' in x or 'close' in x:
+                logout()
                 return
-            elif 'export' in x and ('passwords' in x or 'password' in x):
+            elif 'export' in x:
                 export(UUID,cipher)
-            elif ('load' in x or 'import' in x) and ('password' in x or'passwords' in x or 'backup' in x):
+            elif 'load' in x or 'import' in x:
                 importPasswords()
             else:
                 print("Sorry! I could not understand. Pls Try Again")
