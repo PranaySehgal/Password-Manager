@@ -9,15 +9,18 @@ attempts=0
 Login function checks if the user has enetred correct credentials r not. if not, user is given 5 attempts and then a final attempt
 After 2nd attempt, a sleep timer is initiated to prevent brute force attacks and fter last attempt the application closes
 """
-
-def login(password,hash):
+def attemptLogin(password,hashPassword):
     global attempts
     ph = PasswordHasher()
     try:
-        ph.verify(hash,password.encode())
+        ph.verify(hashPassword,password.encode())
         attempts=0
         return True
-    except Exception as e:
+    except:
+        return False
+def login(password,hashedPassword):
+    res = attemptLogin(password,hashedPassword)
+    if not res:
         attempts+=1
         if attempts==3:
             print("Sorry, Due to repetitive password attempts, you have been locked out of the profile for 30 seconds: \n Attempts Remaining: 3")
@@ -33,3 +36,5 @@ def login(password,hash):
             print("Closing The Application.............")
             return "CLOSE"
         return False
+    else:
+        return True

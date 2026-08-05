@@ -65,8 +65,10 @@ def menu(UUID,cipher,email):
             elif 'help' in x or 'support' in x or '/?' in x:
                 print("Try Using The Following Commands: ")
                 print("""Create Password\nFetch Accounts\nChange Password\nDelete Password\nChange Master Password \nVault  Report\nDelete User\nexport passwords\nimport passwords""")
-            elif 'logout' in x or 'signout' in x or 'exit' in x or 'close' in x:
+            elif 'logout' in x or 'signout' in x or 'log out' in x or 'sign out' in x:
                 logout()
+                return
+            elif 'exit' in x or 'close' in x or 'leave' in x:
                 return
             elif 'export' in x:
                 export(UUID,cipher)

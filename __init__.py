@@ -15,7 +15,7 @@ from cryptography.fernet import Fernet
 from passwordRecognizerAndGenerator import *
 val=None
 def createVaultUUID():
-    return str(uuid.uuid4())+str(uuid.uuid7())
+    return str(uuid.uuid4())
 VAULT_UUID = None
 """
 The Main Starting Point of The application, it initiates the database connection, validates if the user has already uses this app on this device

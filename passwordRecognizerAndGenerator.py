@@ -22,7 +22,7 @@ def PasswordGenerator():
         length-=1
     print("Password Has Been Copied to your clipboard. After 60 seconds it will be wiped. Kindly save it somewhere safe or best learn it")
     pyperclip.copy(s)
-    sleep(10)
+    sleep(60)
     if pyperclip.paste()==s:
         pyperclip.copy(" ")
     return s
